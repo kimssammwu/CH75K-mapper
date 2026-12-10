@@ -11,7 +11,7 @@
 Mac에서 Git과 Python 3.12를 준비합니다. Apple Silicon에서는 Rosetta를 사용하지 않는 터미널에서 빌드합니다. 빌드 결과는 실행 중인 Python의 아키텍처를 따릅니다. [Python 공식 다운로드](https://www.python.org/downloads/macos/) · [PyInstaller macOS 빌드 안내](https://pyinstaller.org/en/stable/feature-notes.html#macos-multi-arch-support)
 
 ```sh
-git clone --depth 1 --branch v0.1.2 https://github.com/kimssammwu/CH75K-mapper.git
+git clone --depth 1 --branch v0.1.3 https://github.com/kimssammwu/CH75K-mapper.git
 cd CH75K-mapper
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements-build.txt
@@ -34,10 +34,10 @@ open dist/CH75K.app
 
 ### 다운로드 검증
 
-GitHub CLI로 `SHA256SUMS`의 서명과 빌드 출처를 확인합니다. `v0.1.2`를 내려받은 릴리스의 태그에 맞춥니다. 같은 명령에서 `SHA256SUMS` 대신 실행 파일 이름을 지정해 직접 검증할 수도 있습니다. [GitHub 증명 검증 안내](https://cli.github.com/manual/gh_attestation_verify)
+GitHub CLI로 `SHA256SUMS`의 서명과 빌드 출처를 확인합니다. `v0.1.3`을 내려받은 릴리스의 태그에 맞춥니다. 같은 명령에서 `SHA256SUMS` 대신 실행 파일 이름을 지정해 직접 검증할 수도 있습니다. [GitHub 증명 검증 안내](https://cli.github.com/manual/gh_attestation_verify)
 
 ```sh
-gh attestation verify SHA256SUMS --repo kimssammwu/CH75K-mapper --signer-workflow kimssammwu/CH75K-mapper/.github/workflows/build.yml --source-ref refs/tags/v0.1.2 --deny-self-hosted-runners
+gh attestation verify SHA256SUMS --repo kimssammwu/CH75K-mapper --signer-workflow kimssammwu/CH75K-mapper/.github/workflows/build.yml --source-ref refs/tags/v0.1.3 --deny-self-hosted-runners
 ```
 
 실행 파일의 SHA-256을 계산해 `SHA256SUMS`에서 같은 파일 이름의 값과 비교합니다.

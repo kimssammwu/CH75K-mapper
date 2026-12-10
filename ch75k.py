@@ -191,7 +191,8 @@ def _write_and_verify(link: SettingsLink, base: int, changes: list[Change], back
             _verify_blocks(link, attempted, restored=True)
         except BaseException as recovery:
             raise ProtocolError(
-                f"적용과 자동 복구를 확인하지 못했습니다. 백업 {backup}\n{recovery}") from original
+                f"적용과 자동 복구를 확인하지 못했습니다. 백업 {backup}\n"
+                f"적용 중 오류 ({original})\n복구 중 오류 ({recovery})") from original
         finally:
             with suppress(Exception):
                 link.finish_configuration()

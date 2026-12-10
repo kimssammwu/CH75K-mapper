@@ -475,6 +475,14 @@ class NativeTests(unittest.TestCase):
         self.assertEqual(fake.flash, self.original)
         self.assert_normal_mode(fake)
 
+    def test_failed_rollback_keeps_original_timeout_visible(self):
+        changes = self.make_changes({"keys": {"top-right": "Enter"}})
+        link = SettingsLink(FakeUSB(self.original), 8, wait=lambda _: None)
+        errors = [TimeoutError("USB 응답 시간 초과"), ProtocolError("장치가 분리됐습니다.")]
+        with patch.object(link, "write_block", side_effect=errors):
+            with self.assertRaisesRegex(ProtocolError, r"시간 초과.*\n.*장치가 분리"):
+                ch75k._write_and_verify(link, BASE, changes, Path("backup.json"))
+
     def test_snapshot_does_not_commit(self):
         fake = FakeUSB(self.original)
         link = SettingsLink(fake, 8, wait=lambda _: None)

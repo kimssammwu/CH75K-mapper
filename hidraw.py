@@ -120,6 +120,10 @@ class Hidraw:
         self.device = device
         self._fd: int | None = None
         self._sizes: dict[int, int] = {}
+        if (device.vid, device.pid) == (0x30FA, 0x2350):
+            # This firmware can return stale settings at the default USB pacing.
+            self.wait_scale = 5
+            self.save_settle = 0.5
 
     def __enter__(self):
         if self._fd is not None:
@@ -166,6 +170,8 @@ class Hidraw:
             raise HidrawError("feature report does not match the CH75K report descriptor")
         try:
             length = _ioctl(self._fd, _IOC_READ_WRITE, number, data)
+        except TimeoutError as exc:
+            raise HidrawError(f"{self.device.path} CH75K USB 응답 시간 초과 (보고서 {report_id}).") from exc
         except OSError as exc:
             raise HidrawError(f"{self.device.path}: feature report {report_id}: {exc.strerror or exc}") from exc
         if not 1 <= length <= size or (not extended and length != size) or data[0] != report_id:
